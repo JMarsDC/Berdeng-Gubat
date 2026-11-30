@@ -12,6 +12,16 @@ public class SiteService {
     private final AdminRepository adminRepo;
     private final OrganizationRepository orgRepo;
 
+    public List<Site> getAvailable() { return repo.findAvailable(); }
+
+    // The organization edits the description/announcement text of a site
+    public Site updateDescription(int id, String description) {
+        if (description == null || description.isBlank()) throw new RuntimeException("Description cannot be empty");
+        Site s = getById(id);
+        s.setDescription(description.trim());
+        return repo.save(s);
+    }
+
     public SiteService(
             SiteRepository repo,
             AdminRepository adminRepo,

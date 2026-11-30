@@ -14,6 +14,14 @@ public class FundraiserController {
     private final FundraiserService service;
     public FundraiserController(FundraiserService service) { this.service = service; }
 
+    @GetMapping("/search")
+    public List<Fundraiser> search(@RequestParam(required = false) String keyword,
+                                   @RequestParam(required = false) String region,
+                                   @RequestParam(required = false) String province,
+                                   @RequestParam(required = false) String municipality) {
+        return service.search(keyword, region, province, municipality);
+    }
+
     @PostMapping
     public Fundraiser create(@RequestBody Fundraiser f)
     { return service.create(f); }

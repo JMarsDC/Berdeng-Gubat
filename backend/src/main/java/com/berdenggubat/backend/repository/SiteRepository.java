@@ -9,6 +9,10 @@ import java.util.List;
 public interface SiteRepository extends JpaRepository<Site, Integer> {
     List<Site> findByOrganizationOrgId(int orgId);
 
+    // sites that do not have a fundraiser yet (shown on the Organization dashboard)
+    @Query("SELECT s FROM Site s WHERE s.siteId NOT IN (SELECT f.site.siteId FROM Fundraiser f) ORDER BY s.siteId DESC")
+    List<Site> findAvailable();
+
     // keyword + geographic filter; any parameter may be null
     @Query("SELECT s FROM Site s WHERE " +
             "(:keyword IS NULL OR LOWER(s.siteName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +

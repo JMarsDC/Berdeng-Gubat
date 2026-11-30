@@ -26,13 +26,22 @@ public class FundraiserService {
             throw new RuntimeException("Only verified organizations can create fundraisers");
         Site site = siteRepo.findById(f.getSite().getSiteId())
                 .orElseThrow(() -> new RuntimeException("Site not found"));
+        if (!repo.findBySiteSiteId(site.getSiteId()).isEmpty())
+            throw new RuntimeException("This site already has a fundraiser");
 
         f.setOrganization(org);
         f.setSite(site);
         f.setCurrentAmount(0);
         f.setStatus("ACTIVE");
-        return repo.save(f);
+        Fundraiser saved = repo.save(f);
+
+        if (site.getOrganization() == null) {   // the org now manages this site
+            site.setOrganization(org);
+            siteRepo.save(site);
+        }
+        return saved;
     }
+
 
     public List<Fundraiser> getAll() { return repo.findAll(); }
     public List<Fundraiser> getByOrg(int orgId) { return repo.findByOrganizationOrgId(orgId); }
@@ -65,4 +74,10 @@ public class FundraiserService {
         if (f.getCurrentAmount() > 0) throw new RuntimeException("Cannot delete a fundraiser that already received funds");
         repo.delete(f);
     }
+
+    public List<Fundraiser> search(String keyword, String region, String province, String municipality) {
+        return repo.search(nul(keyword), nul(region), nul(province), nul(municipality));
+    }
+
+    private String nul(String s) { return (s == null || s.isBlank()) ? null : s.trim(); }
 }
