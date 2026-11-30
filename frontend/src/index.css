@@ -1,0 +1,21 @@
+:root{--bg:#ecece6;--card:#f1f1ee;--bd:#dcdcd4;--green:#1a4d2e;--ink:#1c2a21;--mut:#6b7168}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+.topbar{padding:16px 24px;border-bottom:1px solid var(--bd);background:#f0f0ea}
+.brand{font:700 1.6rem Georgia,serif;color:var(--green)}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:40px auto;padding:0 20px;align-items:center}
+.hero{min-height:480px;border-radius:18px;background:linear-gradient(rgba(26,77,46,.2),rgba(26,77,46,.2)),url(/forest.jpg) center/cover,linear-gradient(160deg,#2f6b45,#10321e)}
+.eyebrow{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700}
+.auth h1{font:700 2.8rem/1.05 Georgia,serif;margin:6px 0 10px}
+.sub{color:var(--mut)}
+.auth label{font-size:.85rem;font-weight:700;display:block;margin:12px 0 4px}
+.auth input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font:inherit}
+.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:#143c24}
+.err{color:#b3261e}
+.foot{text-align:center;color:var(--mut);margin-top:14px}.foot a{color:var(--ink);font-weight:700}
+.shell{max-width:960px;margin:auto;padding:20px}
+.shell header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.shell h2{font-family:Georgia,serif;color:var(--green)}
+.shell button{background:var(--green);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.hero{min-height:200px}}
