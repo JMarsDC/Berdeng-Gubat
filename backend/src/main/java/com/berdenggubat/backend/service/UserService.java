@@ -9,7 +9,9 @@ public class UserService {
 
     private final UserRepository userRepo;
 
-    public UserService(UserRepository userRepo) {
+    public UserService(
+            UserRepository userRepo
+    ) {
         this.userRepo = userRepo;
     }
 

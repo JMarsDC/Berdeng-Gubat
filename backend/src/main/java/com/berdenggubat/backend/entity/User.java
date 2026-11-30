@@ -1,5 +1,6 @@
 package com.berdenggubat.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,7 +17,10 @@ public class User {
     private String email;
 
     private String contactNo;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;   // plain text
+
     private String role;       // USER, ADMIN, ORGANIZATION
     private String status;     // ACTIVE, DISABLED
 
