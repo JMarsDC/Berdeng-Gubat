@@ -24,3 +24,21 @@ export async function get(path) {
   if (!res.ok) throw new Error(text || "Request failed");
   return JSON.parse(text);
 }
+
+export async function put(path, body) {
+  const res = await fetch(API + path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(text || "Request failed");
+  return JSON.parse(text);
+}
+
+export async function del(path) {
+  const res = await fetch(API + path, { method: "DELETE" });
+  const text = await res.text();
+  if (!res.ok) throw new Error(text || "Request failed");
+  return text;
+}
