@@ -24,6 +24,16 @@ public class User {
     private String role;       // USER, ADMIN, ORGANIZATION
     private String status;     // ACTIVE, DISABLED
 
+    // TODO: Uncomment once Red dev creates TreeTracker with @OneToOne @JoinColumn(name = "user_id")
+    // (also add: import com.fasterxml.jackson.annotation.JsonIgnore;)
+    // @JsonIgnore
+    // @OneToOne(mappedBy = "user")
+    // private TreeTracker treeTracker;
+
+    // TODO: Uncomment together with the field above
+    // public TreeTracker getTreeTracker() { return treeTracker; }
+    // public void setTreeTracker(TreeTracker treeTracker) { this.treeTracker = treeTracker; }
+
     public User() {}
 
     public int getUserId() {
