@@ -1,19 +1,22 @@
 import { useNavigate } from "react-router-dom";
 import { getUser, logout } from "../api";
 
-export default function DashboardShell({ title, children }) {
+export default function DashboardShell({ title, actions, children }) {
   const nav = useNavigate();
   const user = getUser();
   return (
-    <div className="shell">
-      <header>
-        <h2>{title}</h2>
+    <>
+      <div className="topbar split">
+        <span className="brand">Berdeng Gubat</span>
         <div>
-          {user?.firstName} ({user?.role}){" "}
-          <button onClick={() => { logout(); nav("/login"); }}>Logout</button>
+          <span className="badge">{user?.role}</span> {user?.firstName}{" "}
+          <button className="btn sm" onClick={() => { logout(); nav("/login"); }}>Logout</button>
         </div>
-      </header>
-      {children}
-    </div>
+      </div>
+      <div className="shell">
+        <div className="titlerow"><h2>{title}</h2><div>{actions}</div></div>
+        {children}
+      </div>
+    </>
   );
 }
