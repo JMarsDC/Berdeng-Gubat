@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { post, saveUser, homeFor } from "../api";
+import AuthLayout from "../components/AuthLayout";
 
 export default function Login() {
   const nav = useNavigate();
@@ -13,20 +14,24 @@ export default function Login() {
     try {
       const user = await post("/auth/login", { email, password });
       saveUser(user);
-      nav(homeFor(user.role));   // role-based redirect
+      nav(homeFor(user.role));
     } catch (err) {
       setMsg(err.message);
     }
   };
 
   return (
-    <form onSubmit={submit} style={{ maxWidth: 360, margin: "40px auto", display: "grid", gap: 8 }}>
-      <h2>Berdeng-Gubat Login</h2>
-      <input type="email" placeholder="Email" onChange={(e) => setEmail(e.target.value)} required />
-      <input type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} required />
-      <button type="submit">Login</button>
-      {msg && <p style={{ color: "crimson" }}>{msg}</p>}
-      <p>No account? <Link to="/register">Register</Link></p>
-    </form>
+    <AuthLayout eyebrow="Let's keep growing" title="Welcome back"
+      sub="Sign in to plant a little hope and follow the difference you're making.">
+      <form onSubmit={submit}>
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" onChange={(e) => setEmail(e.target.value)} required />
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" onChange={(e) => setPassword(e.target.value)} required />
+        <button className="btn" type="submit">Log in →</button>
+        {msg && <p className="err">{msg}</p>}
+        <p className="foot">New to Berdeng Gubat? <Link to="/register">Create an account</Link></p>
+      </form>
+    </AuthLayout>
   );
 }
