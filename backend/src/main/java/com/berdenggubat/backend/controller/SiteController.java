@@ -12,9 +12,22 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:5173")
 public class SiteController {
     private final SiteService service;
-    public SiteController(SiteService service) { this.service = service; }
 
-    @PostMapping public Site create(@RequestBody Site s) { return service.create(s); }
+    public SiteController(SiteService service)
+    { this.service = service; }
+
+    @PostMapping
+    public Site create(@RequestBody Site s)
+    { return service.create(s); }
+
+    @GetMapping("/available")
+    public List<Site> available()
+    { return service.getAvailable(); }
+
+    @PutMapping("/{id}/description")
+    public Site description(@PathVariable int id, @RequestBody Map<String, String> body) {
+        return service.updateDescription(id, body.get("description"));
+    }
 
     // GET /api/sites?keyword=mangrove&region=VII&province=Cebu&municipality=Carmen
     @GetMapping
