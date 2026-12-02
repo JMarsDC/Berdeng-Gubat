@@ -25,19 +25,17 @@ public class DonationTracking {
      @JoinColumn(name = "donation_id")
      private Donation donation;
 
-    // TODO: Uncomment once Red dev creates TreeTracker
-    // @ManyToOne
-    // @JoinColumn(name = "tracker_id")
-    // private TreeTracker treeTracker;
+    @ManyToOne
+    @JoinColumn(name = "tracker_id")
+    private TreeTracker treeTracker;
 
     // TODO: Uncomment once Green dev creates Donation
     // (MELOCOTON) ALREADY UNCOMMENTED: 12/2/2026
      public Donation getDonation() { return donation; }
      public void setDonation(Donation donation) { this.donation = donation; }
 
-    // TODO: Uncomment once Red dev creates TreeTracker
-    // public TreeTracker getTreeTracker() { return treeTracker; }
-    // public void setTreeTracker(TreeTracker treeTracker) { this.treeTracker = treeTracker; }
+    public TreeTracker getTreeTracker() { return treeTracker; }
+    public void setTreeTracker(TreeTracker treeTracker) { this.treeTracker = treeTracker; }
 
     public DonationTracking() {}
 
