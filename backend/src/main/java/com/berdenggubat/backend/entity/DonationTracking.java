@@ -20,9 +20,10 @@ public class DonationTracking {
     private LocalDateTime donatedAt;
 
     // TODO: Uncomment once Green dev creates Donation
-    // @OneToOne
-    // @JoinColumn(name = "donation_id")
-    // private Donation donation;
+    // (MELOCOTON) ALREADY UNCOMMENTED: 12/2/2026
+     @OneToOne
+     @JoinColumn(name = "donation_id")
+     private Donation donation;
 
     // TODO: Uncomment once Red dev creates TreeTracker
     // @ManyToOne
@@ -30,8 +31,9 @@ public class DonationTracking {
     // private TreeTracker treeTracker;
 
     // TODO: Uncomment once Green dev creates Donation
-    // public Donation getDonation() { return donation; }
-    // public void setDonation(Donation donation) { this.donation = donation; }
+    // (MELOCOTON) ALREADY UNCOMMENTED: 12/2/2026
+     public Donation getDonation() { return donation; }
+     public void setDonation(Donation donation) { this.donation = donation; }
 
     // TODO: Uncomment once Red dev creates TreeTracker
     // public TreeTracker getTreeTracker() { return treeTracker; }

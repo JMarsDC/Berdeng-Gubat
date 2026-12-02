@@ -10,6 +10,10 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AddSite from "./pages/admin/AddSite";
 import OrgDashboard from "./pages/organization/OrgDashboard";
 
+//MELOCOTON: 12/3/2026
+//added import for Donation
+import MyDonations from './pages/MyDonations';
+
 function Home() {
   const u = getUser();
   return <Navigate to={u ? homeFor(u.role) : "/login"} replace />;
@@ -31,6 +35,12 @@ export default function App() {
         <Route path="/admin/sites/new" element={<Protected role="ADMIN"><AddSite /></Protected>} />
 
         <Route path="/organization" element={<Protected role="ORGANIZATION"><OrgDashboard /></Protected>} />
+
+        {/* MELOCOTON: 12/3/2026
+      added route path for donations */}
+        <Route path="/my-donations" element={<MyDonations />} />
+
+
       </Routes>
     </BrowserRouter>
   );
