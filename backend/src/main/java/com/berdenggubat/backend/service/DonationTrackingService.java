@@ -10,9 +10,14 @@ import java.util.List;
 public class DonationTrackingService {
     private final DonationTrackingRepository repo;
     private final UserRepository userRepo;
+    private final TreeTrackerService treeTrackerService;
 
-    public DonationTrackingService(DonationTrackingRepository repo, UserRepository userRepo) {
-        this.repo = repo; this.userRepo = userRepo;
+    public DonationTrackingService(DonationTrackingRepository repo,
+                                   UserRepository userRepo,
+                                   TreeTrackerService treeTrackerService) {
+        this.repo = repo;
+        this.userRepo = userRepo;
+        this.treeTrackerService = treeTrackerService;
     }
 
     public DonationTracking record(DonationTracking d) {
@@ -41,7 +46,11 @@ public class DonationTrackingService {
         if ("COMPLETED".equals(d.getPaymentStatus()))
             throw new RuntimeException("A completed donation cannot be changed");
         d.setPaymentStatus(status);
-        return repo.save(d);
+        boolean completed = "COMPLETED".equals(status);
+        if (completed) d.setTreeTracker(treeTrackerService.getOrCreate(d.getUser().getUserId()));
+        DonationTracking saved = repo.save(d);
+        if (completed) treeTrackerService.sync(d.getUser().getUserId());
+        return saved;
     }
 
     // Total of completed donations (used by the Tree Tracker later)
@@ -51,4 +60,6 @@ public class DonationTrackingService {
                 .mapToDouble(DonationTracking::getPaymentAmount).sum();
     }
     // No delete on purpose: donation history is never removed.
+
+
 }
