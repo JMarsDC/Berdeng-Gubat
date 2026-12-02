@@ -2,10 +2,11 @@ package com.berdenggubat.backend.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class  User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int userId;
@@ -24,16 +25,13 @@ public class User {
     private String role;       // USER, ADMIN, ORGANIZATION
     private String status;     // ACTIVE, DISABLED
 
-    // TODO: Uncomment once Red dev creates TreeTracker with @OneToOne @JoinColumn(name = "user_id")
-    // (also add: import com.fasterxml.jackson.annotation.JsonIgnore;)
-    // @JsonIgnore
-    // @OneToOne(mappedBy = "user")
-    // private TreeTracker treeTracker;
+    @JsonIgnore
+    @OneToOne(mappedBy = "user")
+    private TreeTracker treeTracker;
 
-    // TODO: Uncomment together with the field above
-    // public TreeTracker getTreeTracker() { return treeTracker; }
-    // public void setTreeTracker(TreeTracker treeTracker) { this.treeTracker = treeTracker; }
-
+    public TreeTracker getTreeTracker() { return treeTracker; }
+    public void setTreeTracker(TreeTracker treeTracker) { this.treeTracker = treeTracker; }
+    
     public User() {}
 
     public int getUserId() {

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { getUser, logout } from "../api";
+import TreeTracker from "./TreeTracker";
 
 export default function DashboardShell({ title, actions, children }) {
   const nav = useNavigate();
@@ -15,6 +16,9 @@ export default function DashboardShell({ title, actions, children }) {
       </div>
       <div className="shell">
         <div className="titlerow"><h2>{title}</h2><div>{actions}</div></div>
+        {(user?.role === "USER" || user?.role === "ORGANIZATION") && (
+          <TreeTracker userId={user.userId} variant="profile" />
+        )}
         {children}
       </div>
     </>
