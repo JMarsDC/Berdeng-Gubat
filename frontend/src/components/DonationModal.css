@@ -1,0 +1,210 @@
+/* MELOCOTON: 12/3/2026 */
+/* css for DonationModal */
+
+.bg-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 35, 20, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.bg-modal-card {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 500px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bg-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #e8efe9;
+    padding-bottom: 1rem;
+}
+
+.bg-modal-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2e7d32;
+    background: #e8f5e9;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.35rem;
+}
+
+.bg-modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1b3b22;
+}
+
+.bg-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #6b7c6e;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.bg-form-group {
+    margin-bottom: 1.15rem;
+}
+
+.bg-form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2c4432;
+    margin-bottom: 0.5rem;
+}
+
+.bg-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.bg-preset-chip {
+    padding: 0.6rem 0.25rem;
+    border: 1.5px solid #d5e2d7;
+    border-radius: 8px;
+    background: #f9fbf9;
+    color: #1b3b22;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bg-preset-chip.active,
+.bg-preset-chip:hover {
+    border-color: #2e7d32;
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.bg-input,
+.bg-textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid #d5e2d7;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.bg-input:focus,
+.bg-textarea:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.bg-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.bg-payment-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1.5px solid #d5e2d7;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #2c4432;
+}
+
+.bg-payment-option.selected {
+    border-color: #2e7d32;
+    background: #f1f8f2;
+}
+
+.bg-donation-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f8f5;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    color: #1b3b22;
+}
+
+.bg-donation-summary strong {
+    font-size: 1.2rem;
+    color: #2e7d32;
+}
+
+.bg-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.bg-btn-primary {
+    background: #2e7d32;
+    color: #ffffff;
+    border: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.bg-btn-primary:hover:not(:disabled) {
+    background: #1b5e20;
+}
+
+.bg-btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.bg-btn-secondary {
+    background: #ffffff;
+    color: #4a5d4e;
+    border: 1.5px solid #d5e2d7;
+    padding: 0.7rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bg-error-banner {
+    background: #fdecea;
+    color: #b71c1c;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
