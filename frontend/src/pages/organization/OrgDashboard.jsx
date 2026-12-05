@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { get, post, put, getUser } from "../../api";
 import DashboardShell from "../../components/DashboardShell";
+import "./OrgDashboard.css";
+
+const PESO_PER_TREE = 100;
+const peso = (n) => "₱" + Number(n || 0).toLocaleString();
 
 function AvailableSite({ s, org, onDone }) {
   const [desc, setDesc] = useState(s.description || "");
@@ -35,6 +40,52 @@ function AvailableSite({ s, org, onDone }) {
   );
 }
 
+function MyFundraiser({ f }) {
+  const raised = Number(f.currentAmount) || 0;
+  const goal = Number(f.targetAmount) || 0;
+  const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+  const trees = Math.floor(raised / PESO_PER_TREE);
+  const status = String(f.status || "").toUpperCase();
+  const place = [f.site?.municipality, f.site?.province].filter(Boolean).join(", ");
+
+  return (
+    <li>
+      <Link to={`/fundraiser/${f.fundraiserId}`} className="mf-row">
+        <div className="mf-main">
+          <div className="mf-titleline">
+            <span className="mf-title">{f.title}</span>
+            <span className={"mf-status " + status.toLowerCase()}>
+              {status.charAt(0) + status.slice(1).toLowerCase()}
+            </span>
+          </div>
+          {place && <span className="mf-place">{place}</span>}
+        </div>
+
+        <div className="mf-progress">
+          <div className="mf-amounts">
+            <strong>{peso(raised)}</strong>
+            <span>of {peso(goal)}</span>
+          </div>
+          <div
+            className="mf-bar"
+            role="progressbar"
+            aria-valuenow={pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${pct}% funded`}
+          >
+            <div style={{ width: pct + "%" }} />
+          </div>
+          <div className="mf-foot">
+            <span>{pct}% funded</span>
+            <span>{trees.toLocaleString()} {trees === 1 ? "tree" : "trees"}</span>
+          </div>
+        </div>
+      </Link>
+    </li>
+  );
+}
+
 export default function OrgDashboard() {
   const user = getUser();
   const [org, setOrg] = useState(null);
@@ -59,13 +110,22 @@ export default function OrgDashboard() {
         {org && sites.map((s) => <AvailableSite key={s.siteId} s={s} org={org} onDone={load} />)}
       </div>
 
-      <div className="section">
-        <h3>My fundraisers</h3>
-        {mine.length === 0 && <p>None yet.</p>}
-        {mine.map((f) => (
-          <p key={f.fundraiserId}><b>{f.title}</b> · ₱{f.currentAmount.toLocaleString()} / ₱{f.targetAmount.toLocaleString()} <span className="badge">{f.status}</span></p>
-        ))}
-      </div>
+      <section className="mf">
+        <header className="mf-head">
+          <h3>My fundraisers</h3>
+          {mine.length > 0 && <span className="mf-count">{mine.length}</span>}
+        </header>
+
+        {mine.length === 0 ? (
+          <p className="mf-empty">
+            You haven't started a fundraiser yet. Pick a site above and set a goal to begin.
+          </p>
+        ) : (
+          <ul className="mf-list">
+            {mine.map((f) => <MyFundraiser key={f.fundraiserId} f={f} />)}
+          </ul>
+        )}
+      </section>
     </DashboardShell>
   );
 }

@@ -1,0 +1,80 @@
+.po {
+  --g: #1b4a2e;
+  --g-soft: #e3ece4;
+  --paper: #f2f2ed;
+  --line: #dcdcd3;
+  --ink: #1f2a22;
+  --muted: #6b7068;
+  --red: #8a2c1f;
+  --red-soft: #f8e4e1;
+  margin-top: 32px;
+}
+
+.po-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.po .po-head h3 { margin: 0; color: var(--ink); }
+.po-count {
+  min-width: 24px; padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--g); color: #fff;
+  font-size: .78rem; font-weight: 700; text-align: center;
+}
+
+.po-err {
+  margin: 0 0 12px; padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--red-soft); color: var(--red); font-size: .9rem;
+}
+
+.po-empty {
+  margin: 0; padding: 20px;
+  border: 1px dashed var(--line); border-radius: 14px;
+  color: var(--muted); font-size: .9rem; text-align: center;
+}
+
+.po-list {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.po-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+}
+.po-row:first-child { border-top: 0; }
+
+.po-info { min-width: 0; }
+.po-name { display: block; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+
+.po-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 24px;
+  margin: 6px 0 0;
+}
+.po-meta div { display: flex; gap: 6px; font-size: .86rem; }
+.po-meta dt { color: var(--muted); }
+.po-meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+
+.po-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.po .po-btn {
+  margin: 0;
+  font: inherit; font-size: .88rem; font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.po .po-btn.approve { background: var(--g); color: #fff; border: 1px solid var(--g); }
+.po .po-btn.approve:hover:not(:disabled) { background: #143a23; }
+.po .po-btn.reject { background: transparent; color: var(--red); border: 1px solid #e3c2bc; }
+.po .po-btn.reject:hover:not(:disabled) { background: var(--red-soft); }
+.po .po-btn:focus-visible { outline: 3px solid var(--g-soft); outline-offset: 2px; }
+.po .po-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .po-row { flex-direction: column; align-items: stretch; }
+  .po-actions .po-btn { flex: 1; }
+}
