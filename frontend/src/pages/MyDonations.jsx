@@ -56,6 +56,11 @@ const MyDonations = () => {
 
     return (
         <div className="bg-donations-page">
+            <div className="current-page-indicator" aria-label="Current page">
+                <span>{storedUser.role || 'Account'}</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">My Donations</span>
+            </div>
             <div className="bg-page-header">
                 <div>
                     <h1>My Donations & Impact</h1>

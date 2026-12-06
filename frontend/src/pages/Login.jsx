@@ -21,7 +21,7 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout eyebrow="Let's keep growing" title="Welcome back"
+    <AuthLayout heroImage="/forest.png" eyebrow="Let's keep growing" title="Welcome back!"
       sub="Sign in to plant a little hope and follow the difference you're making.">
       <form onSubmit={submit}>
         <label>Email</label>

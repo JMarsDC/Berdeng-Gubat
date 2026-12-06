@@ -51,6 +51,21 @@ public class FundraiserService {
         return repo.findById(id).orElseThrow(() -> new RuntimeException("Fundraiser not found"));
     }
 
+    public Fundraiser update(int id, Fundraiser data) {
+        if (data.getTitle() == null || data.getTitle().isBlank())
+            throw new RuntimeException("Title is required");
+        if (data.getTargetAmount() <= 0)
+            throw new RuntimeException("Target amount must be greater than 0");
+
+        Fundraiser fundraiser = getById(id);
+        if (data.getTargetAmount() <= fundraiser.getCurrentAmount())
+            throw new RuntimeException("Target amount must be greater than the amount already raised");
+
+        fundraiser.setTitle(data.getTitle().trim());
+        fundraiser.setTargetAmount(data.getTargetAmount());
+        return repo.save(fundraiser);
+    }
+
     // Used by the Donation feature once a payment is completed
     public Fundraiser addFunds(int id, double amount) {
         Fundraiser f = getById(id);
