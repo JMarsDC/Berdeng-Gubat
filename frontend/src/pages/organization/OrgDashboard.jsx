@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { get, post, put, del, getUser } from "../../api";
 import DashboardShell from "../../components/DashboardShell";
+import "./OrgDashboard.css";
+
+const PESO_PER_TREE = 100;
+const peso = (n) => "₱" + Number(n || 0).toLocaleString();
 
 function OrganizationSiteCard({ s, org, onDone }) {
   const [desc, setDesc] = useState(s.description || "");
@@ -71,6 +75,52 @@ function FundraiserSiteDetails({ site }) {
       <p><b>Description:</b> {site.description || "No description provided."}</p>
       <p><b>Latest site update:</b> {site.progressReport || "No site update has been posted yet."}</p>
     </div>
+  );
+}
+
+function MyFundraiser({ f }) {
+  const raised = Number(f.currentAmount) || 0;
+  const goal = Number(f.targetAmount) || 0;
+  const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+  const trees = Math.floor(raised / PESO_PER_TREE);
+  const status = String(f.status || "").toUpperCase();
+  const place = [f.site?.municipality, f.site?.province].filter(Boolean).join(", ");
+
+  return (
+    <li>
+      <Link to={`/fundraiser/${f.fundraiserId}`} className="mf-row">
+        <div className="mf-main">
+          <div className="mf-titleline">
+            <span className="mf-title">{f.title}</span>
+            <span className={"mf-status " + status.toLowerCase()}>
+              {status.charAt(0) + status.slice(1).toLowerCase()}
+            </span>
+          </div>
+          {place && <span className="mf-place">{place}</span>}
+        </div>
+
+        <div className="mf-progress">
+          <div className="mf-amounts">
+            <strong>{peso(raised)}</strong>
+            <span>of {peso(goal)}</span>
+          </div>
+          <div
+            className="mf-bar"
+            role="progressbar"
+            aria-valuenow={pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${pct}% funded`}
+          >
+            <div style={{ width: pct + "%" }} />
+          </div>
+          <div className="mf-foot">
+            <span>{pct}% funded</span>
+            <span>{trees.toLocaleString()} {trees === 1 ? "tree" : "trees"}</span>
+          </div>
+        </div>
+      </Link>
+    </li>
   );
 }
 

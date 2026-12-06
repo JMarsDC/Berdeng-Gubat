@@ -1,0 +1,94 @@
+.sf {
+  --g: #1b4a2e;
+  --g-soft: #e3ece4;
+  --paper: #f2f2ed;
+  --line: #dcdcd3;
+  --ink: #1f2a22;
+  --muted: #6b7068;
+  --red: #8a2c1f;
+  --red-soft: #f8e4e1;
+  max-width: 720px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 28px 24px;
+}
+
+.sf-group {
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+}
+.sf-group legend {
+  float: left; width: 100%;
+  margin-bottom: 4px; padding: 0;
+  font-weight: 700; font-size: 1rem; color: var(--g);
+}
+
+.sf-row {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 1fr;
+  gap: 16px;
+}
+
+.sf-field { display: grid; gap: 6px; }
+.sf-narrow { max-width: 200px; }
+.sf-field span { font-size: .85rem; font-weight: 600; color: var(--ink); }
+.sf-field em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.sf-field small { font-size: .8rem; color: var(--muted); }
+
+.sf .sf-field input,
+.sf .sf-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.sf .sf-field textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+.sf .sf-field input:focus,
+.sf .sf-field textarea:focus {
+  outline: none;
+  border-color: var(--g);
+  box-shadow: 0 0 0 3px var(--g-soft);
+}
+
+.sf-err {
+  margin: 20px 0 0; padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--red-soft); color: var(--red); font-size: .9rem;
+}
+
+.sf-actions {
+  display: flex; justify-content: flex-end; gap: 10px;
+  margin-top: 24px;
+}
+
+.sf .sf-btn {
+  margin: 0;
+  font: inherit; font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sf .sf-btn.primary { background: var(--g); color: #fff; border: 1px solid var(--g); }
+.sf .sf-btn.primary:hover:not(:disabled) { background: #143a23; }
+.sf .sf-btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.sf .sf-btn.ghost:hover { background: #e8e8e1; }
+.sf .sf-btn:focus-visible { outline: 3px solid var(--g-soft); outline-offset: 2px; }
+.sf .sf-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .sf { padding: 4px 18px 20px; }
+  .sf-row { grid-template-columns: 1fr; }
+  .sf-narrow { max-width: none; }
+  .sf-actions .sf-btn { flex: 1; }
+}

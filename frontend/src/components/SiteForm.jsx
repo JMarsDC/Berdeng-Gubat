@@ -62,7 +62,10 @@ export default function SiteForm({ siteId }) {
         await post("/sites", { ...site, admin: { adminId } });
       }
       nav("/admin");
-    } catch (err) { setMsg(err.message); }
+    } catch (err) {
+      setMsg(err.message || "Couldn't create the site. Try again.");
+      setSaving(false);
+    }
   };
 
   return (
