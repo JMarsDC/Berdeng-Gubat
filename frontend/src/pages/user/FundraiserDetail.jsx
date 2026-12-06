@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { get } from "../../api";
+import { refreshTreeTracker } from "../../hooks/useTreeTracker";
 import DashboardShell from "../../components/DashboardShell";
 
 //MELOCOTON: 12/3/2026
@@ -83,8 +84,7 @@ export default function FundraiserDetail() {
         fundraiser={f}
         userId={storedUser.id || storedUser.userId}
         onDonationSuccess={() => {
-          // Re-fetch fundraiser details here so the raised amount bar updates immediately!
-          // fetchFundraiserDetails();
+          refreshTreeTracker();
           loadFundraiser();
         }}
       />

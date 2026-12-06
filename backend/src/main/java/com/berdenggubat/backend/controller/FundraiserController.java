@@ -34,6 +34,10 @@ public class FundraiserController {
     public Fundraiser one(@PathVariable int id)
     { return service.getById(id); }
 
+    @PutMapping("/{id}")
+    public Fundraiser update(@PathVariable int id, @RequestBody Fundraiser fundraiser)
+    { return service.update(id, fundraiser); }
+
     @GetMapping("/org/{orgId}")
     public List<Fundraiser> byOrg(@PathVariable int orgId)
     { return service.getByOrg(orgId); }

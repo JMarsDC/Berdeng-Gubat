@@ -19,8 +19,7 @@ public class DonationTracking {
     private String paymentStatus;   // PENDING, COMPLETED, FAILED
     private LocalDateTime donatedAt;
 
-    // TODO: Uncomment once Green dev creates Donation
-    // (MELOCOTON) ALREADY UNCOMMENTED: 12/2/2026
+  
      @OneToOne
      @JoinColumn(name = "donation_id")
      private Donation donation;
@@ -29,8 +28,7 @@ public class DonationTracking {
     @JoinColumn(name = "tracker_id")
     private TreeTracker treeTracker;
 
-    // TODO: Uncomment once Green dev creates Donation
-    // (MELOCOTON) ALREADY UNCOMMENTED: 12/2/2026
+
      public Donation getDonation() { return donation; }
      public void setDonation(Donation donation) { this.donation = donation; }
 

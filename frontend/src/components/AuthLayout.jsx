@@ -1,9 +1,18 @@
-export default function AuthLayout({ eyebrow, title, sub, children }) {
+export default function AuthLayout({ eyebrow, title, sub, children, heroImage }) {
   return (
     <>
-      <div className="topbar"><span className="brand">Berdeng Gubat</span></div>
-      <div className="auth">
-        <div className="hero" />
+      <header className="topbar auth-topbar">
+        <div className="auth-topbar-inner">
+          <span className="brand">Berdeng Gubat.</span>
+        </div>
+      </header>
+      <div className="auth auth-layout">
+        <div
+          className={`hero${heroImage ? " hero-image" : ""}`}
+          role={heroImage ? "img" : undefined}
+          aria-label={heroImage ? "A green forest trail" : undefined}
+          aria-hidden={heroImage ? undefined : "true"}
+        />
         <div>
           <div className="eyebrow">{eyebrow}</div>
           <h1>{title}</h1>

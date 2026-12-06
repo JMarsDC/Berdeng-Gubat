@@ -8,7 +8,9 @@ import FundraiserDetail from "./pages/user/FundraiserDetail";
 import ApplyOrganization from "./pages/user/ApplyOrganization";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AddSite from "./pages/admin/AddSite";
+import EditSite from "./pages/admin/EditSite";
 import OrgDashboard from "./pages/organization/OrgDashboard";
+import Profile from "./pages/Profile/Profile.jsx";
 
 //MELOCOTON: 12/3/2026
 //added import for Donation
@@ -17,6 +19,10 @@ import MyDonations from './pages/MyDonations';
 function Home() {
   const u = getUser();
   return <Navigate to={u ? homeFor(u.role) : "/login"} replace />;
+}
+
+function ProfileRoute() {
+  return getUser() ? <Profile /> : <Navigate to="/login" replace />;
 }
 
 export default function App() {
@@ -33,13 +39,14 @@ export default function App() {
 
         <Route path="/admin" element={<Protected role="ADMIN"><AdminDashboard /></Protected>} />
         <Route path="/admin/sites/new" element={<Protected role="ADMIN"><AddSite /></Protected>} />
+        <Route path="/admin/sites/:id/edit" element={<Protected role="ADMIN"><EditSite /></Protected>} />
 
         <Route path="/organization" element={<Protected role="ORGANIZATION"><OrgDashboard /></Protected>} />
 
         {/* MELOCOTON: 12/3/2026
       added route path for donations */}
         <Route path="/my-donations" element={<MyDonations />} />
-
+        <Route path="/profile" element={<ProfileRoute />} />
 
       </Routes>
     </BrowserRouter>

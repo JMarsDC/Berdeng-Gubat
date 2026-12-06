@@ -8,7 +8,7 @@ export default function AdminDashboard() {
   const [sites, setSites] = useState([]);
   const [msg, setMsg] = useState("");
 
-  const load = () => get("/sites").then(setSites).catch(() => {});
+  const load = () => get("/sites").then(setSites).catch((e) => setMsg(e.message));
   useEffect(() => { load(); }, []);
 
   const remove = async (id) => {
@@ -28,7 +28,10 @@ export default function AdminDashboard() {
             <h3>{s.siteName}</h3>
             <p className="desc">{s.description || "No description yet."}</p>
             <small>Region {s.region} · {s.targetTrees.toLocaleString()} trees</small>
-            <p><button onClick={() => remove(s.siteId)}>Delete</button></p>
+            <p>
+              <Link to={`/admin/sites/${s.siteId}/edit`} className="btn ghost sm">Edit</Link>{" "}
+              <button onClick={() => remove(s.siteId)}>Delete</button>
+            </p>
           </div>
         ))}
       </div>

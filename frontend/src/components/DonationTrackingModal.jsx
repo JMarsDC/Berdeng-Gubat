@@ -1,6 +1,6 @@
 //MELOCOTON: 12/3/2026
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { donationService } from '../services/donationService';
 import './DonationModal.css';
 import './DonationTrackingModal.css';
@@ -31,7 +31,7 @@ const DonationTrackingModal = ({ isOpen, onClose, donation }) => {
                     ? records.find((r) => r.donation?.donationId === donation.donationId)
                     : null;
                 setTrackingRecord(match || null);
-            } catch (err) {
+            } catch {
                 setError('Unable to load tracking updates right now.');
             } finally {
                 setLoading(false);
@@ -44,7 +44,7 @@ const DonationTrackingModal = ({ isOpen, onClose, donation }) => {
     if (!isOpen || !donation) return null;
 
     const currentStatus = (trackingRecord?.paymentStatus || donation.paymentStatus || 'PENDING').toUpperCase();
-    const activeStepIndex = currentStatus === 'COMPLETED' ? 2 : 0;
+    const activeStepIndex = currentStatus === 'COMPLETED' ? 1 : 0;
 
     return (
         <div className="bg-modal-overlay" onClick={onClose}>
@@ -54,7 +54,7 @@ const DonationTrackingModal = ({ isOpen, onClose, donation }) => {
                         <span className="bg-modal-badge">Impact Tracker</span>
                         <h2>Donation #{donation.donationId}</h2>
                     </div>
-                    <button className="bg-close-btn" onClick={onClose}>&times;</button>
+                    <button type="button" className="bg-close-btn" onClick={onClose}>&times;</button>
                 </div>
 
                 <div className="bg-tracking-meta">
@@ -101,7 +101,7 @@ const DonationTrackingModal = ({ isOpen, onClose, donation }) => {
                 )}
 
                 <div className="bg-modal-actions" style={{ marginTop: '1.25rem' }}>
-                    <button className="bg-btn-primary" onClick={onClose}>Done</button>
+                    <button type="button" className="bg-btn-primary" onClick={onClose}>Done</button>
                 </div>
             </div>
         </div>

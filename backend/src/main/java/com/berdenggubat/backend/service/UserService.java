@@ -55,4 +55,39 @@ public class UserService {
         u.setRole(newRole);
         return userRepo.save(u);
     }
+
+    // READ user profile by ID
+    public User getById(int userId) {
+        User u = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        u.setPassword(null);
+        return u;
+    }
+
+    // UPDATE user profile details
+    public User updateProfile(int userId, User data) {
+        User u = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (data.getFirstName() == null || data.getFirstName().isBlank())
+            throw new RuntimeException("First name is required");
+        if (data.getLastName() == null || data.getLastName().isBlank())
+            throw new RuntimeException("Last name is required");
+
+        u.setFirstName(data.getFirstName().trim());
+        u.setLastName(data.getLastName().trim());
+        u.setContactNo(data.getContactNo() == null ? "" : data.getContactNo().trim());
+
+        if (data.getPassword() != null && !data.getPassword().isBlank()) {
+            if (data.getPassword().length() < 6)
+                throw new RuntimeException("Password must be at least 6 characters");
+            u.setPassword(data.getPassword());
+        }
+
+        User saved = userRepo.save(u);
+        saved.setPassword(null);
+        return saved;
+    }
+
+
 }
