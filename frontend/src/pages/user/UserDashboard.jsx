@@ -20,9 +20,9 @@ export default function UserDashboard() {
   const [list, setList] = useState([]);    // what the cards show
   const [q, setQ] = useState({ keyword: "", region: "", province: "", municipality: "" });
 
-  useEffect(() => { get("/fundraisers/search").then(setAll).catch(() => {}); }, []);
+  useEffect(() => { get("/fundraisers/search").then(setAll).catch(() => { }); }, []);
   useEffect(() => {
-    get("/fundraisers/search?" + new URLSearchParams(q)).then(setList).catch(() => {});
+    get("/fundraisers/search?" + new URLSearchParams(q)).then(setList).catch(() => { });
   }, [q]);
 
   const sites = all.map((f) => f.site);
@@ -37,8 +37,19 @@ export default function UserDashboard() {
   };
 
   return (
+    // melocoton: OLD CODE FOR REFERENCE
+    // <DashboardShell title="Featured Sites"
+    //   actions={<Link to="/apply-organization" className="btn ghost sm">Apply as Organization</Link>}>
+
     <DashboardShell title="Featured Sites"
-      actions={<Link to="/apply-organization" className="btn ghost sm">Apply as Organization</Link>}>
+      actions={
+        <>
+          {/* melocoton: added another button for "My Donations" page. */}
+          <Link to="/my-donations" className="btn ghost sm">My Donations</Link>
+          {" "}
+          <Link to="/apply-organization" className="btn ghost sm">Apply as Organization</Link>
+        </>
+      }>
       <div className="filters">
         <input placeholder="Search a site or fundraiser..." value={q.keyword} onChange={(e) => set("keyword", e.target.value)} />
         <FilterSelect label="All regions" options={regions} value={q.region} onChange={(value) => set("region", value)} />
