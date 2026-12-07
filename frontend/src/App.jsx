@@ -14,7 +14,7 @@ import Profile from "./pages/Profile/Profile.jsx";
 
 //MELOCOTON: 12/3/2026
 //added import for Donation
-import MyDonations from './pages/MyDonations';
+import MyDonations from './pages/user/MyDonations';
 
 function Home() {
   const u = getUser();
@@ -37,15 +37,15 @@ export default function App() {
         <Route path="/fundraiser/:id" element={<Protected role="USER"><FundraiserDetail /></Protected>} />
         <Route path="/apply-organization" element={<Protected role="USER"><ApplyOrganization /></Protected>} />
 
+        {/* melocoton: added route path for donations */}
+        <Route path="/my-donations" element={<Protected role="USER"><MyDonations /></Protected>} />
+
         <Route path="/admin" element={<Protected role="ADMIN"><AdminDashboard /></Protected>} />
         <Route path="/admin/sites/new" element={<Protected role="ADMIN"><AddSite /></Protected>} />
         <Route path="/admin/sites/:id/edit" element={<Protected role="ADMIN"><EditSite /></Protected>} />
 
         <Route path="/organization" element={<Protected role="ORGANIZATION"><OrgDashboard /></Protected>} />
 
-        {/* MELOCOTON: 12/3/2026
-      added route path for donations */}
-        <Route path="/my-donations" element={<MyDonations />} />
         <Route path="/profile" element={<ProfileRoute />} />
 
       </Routes>

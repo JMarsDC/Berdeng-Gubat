@@ -16,6 +16,8 @@ public class DonationService {
     private final DonationTrackingRepository trackingRepo;
     private final FundraiserService fundraiserService;
 
+    private static final double MIN_DONATION = 100; //melocoton: constant 100 as MINIMUM FEE
+
     public DonationService(
             DonationRepository repo,
             UserRepository userRepo,
@@ -36,8 +38,10 @@ public class DonationService {
     ){
         if (d.getUser() == null || d.getFundraiser() == null)
             throw new RuntimeException("User and fundraiser are required");
-        if (d.getPaymentAmount() == null || d.getPaymentAmount() <= 0)
-            throw new RuntimeException("Amount must be greater than 0");
+
+        //melocoton: minimum amount argument is here, to limit the donation as the constant MIN_DONATION
+        if (d.getPaymentAmount() == null || d.getPaymentAmount() < MIN_DONATION)
+            throw new RuntimeException("Minimum amount must be PHP " + (int)MIN_DONATION);
         if (!List.of(
                 "GCASH", "PAYMAYA", "BANK_TRANSFER"
                     ).contains(
